@@ -14,6 +14,13 @@ Rails.application.routes.draw do
     # 会員登録
     get 'customers/sign_up', to: 'registrations#new', as: :new_customer_registration
     post 'customers', to: 'registrations#create', as: :customer_registration
+
+    # マイページ・会員情報編集・退会
+    get 'customers/mypage', to: 'customers#show', as: :mypage
+    get 'customers/edit', to: 'customers#edit', as: :edit_customer
+    patch 'customers', to: 'customers#update', as: :customer
+    get 'customers/unsubscribe', to: 'customers#unsubscribe', as: :unsubscribe
+    patch 'customers/withdraw', to: 'customers#withdraw', as: :withdraw
   end
 
   get "up" => "rails/health#show", as: :rails_health_check

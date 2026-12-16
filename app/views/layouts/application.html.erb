@@ -27,6 +27,7 @@
           <div class="d-flex align-items-center">
             <% if authenticated_customer? %>
               <span class="mr-3">ようこそ、<%= current_customer.last_name %>さん！</span>
+              <%= link_to "マイページ", mypage_path, class: "mr-3" %>
               <%= button_to "ログアウト", session_path, method: :delete, class: "btn btn-sm btn-outline-secondary" %>
             <% else %>
               <%= link_to "About", about_path, class: "mr-3" %>
