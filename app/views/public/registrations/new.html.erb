@@ -1,5 +1,7 @@
 <h1>新規会員登録</h1>
 
+<%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
+
 <%= form_with model: @customer, url: customer_registration_path do |f| %>
   <% if @customer.errors.any? %>
     <div style="color: red;">
@@ -12,57 +14,57 @@
     </div>
   <% end %>
 
-<div>
-<%= f.label :last_name, "姓" %>
-<%= f.text_field :last_name, required: true %>
-</div>
+  <div>
+    <%= f.label :last_name, "姓" %>
+    <%= f.text_field :last_name, required: true %>
+  </div>
 
-<div>
-<%= f.label :first_name, "名" %>
-<%= f.text_field :first_name, required: true %>
-</div>
+  <div>
+    <%= f.label :first_name, "名" %>
+    <%= f.text_field :first_name, required: true %>
+  </div>
 
-<div>
-<%= f.label :last_name_kana, "姓（カナ）" %>
-<%= f.text_field :last_name_kana, required: true %>
-</div>
+  <div>
+    <%= f.label :last_name_kana, "姓（カナ）" %>
+    <%= f.text_field :last_name_kana, required: true %>
+  </div>
 
-<div>
-<%= f.label :first_name_kana, "名（カナ）" %>
-<%= f.text_field :first_name_kana, required: true %>
-</div>
+  <div>
+    <%= f.label :first_name_kana, "名（カナ）" %>
+    <%= f.text_field :first_name_kana, required: true %>
+  </div>
 
-<div>
-<%= f.label :postal_code, "郵便番号" %>
-<%= f.text_field :postal_code, required: true %>
-</div>
+  <div>
+    <%= f.label :postal_code, "郵便番号" %>
+    <%= f.text_field :postal_code, required: true %>
+  </div>
 
-<div>
-<%= f.label :address, "住所" %>
-<%= f.text_field :address, required: true %>
-</div>
+  <div>
+    <%= f.label :address, "住所" %>
+    <%= f.text_field :address, required: true %>
+  </div>
 
-<div>
-<%= f.label :telephone_number, "電話番号" %>
-<%= f.text_field :telephone_number, required: true %>
-</div>
+  <div>
+    <%= f.label :telephone_number, "電話番号" %>
+    <%= f.text_field :telephone_number, required: true %>
+  </div>
 
-<div>
-<%= f.label :email_address, "メールアドレス" %>
-<%= f.email_field :email_address, required: true %>
-</div>
+  <div>
+    <%= f.label :email_address, "メールアドレス" %>
+    <%= f.email_field :email_address, required: true %>
+  </div>
 
-<div>
-<%= f.label :password, "パスワード" %>
-<%= f.password_field :password, required: true %>
-</div>
+  <div>
+    <%= f.label :password, "パスワード" %>
+    <%= f.password_field :password, required: true %>
+  </div>
 
-<div>
-<%= f.label :password_confirmation, "パスワード（確認）" %>
-<%= f.password_field :password_confirmation, required: true %>
-</div>
+  <div>
+    <%= f.label :password_confirmation, "パスワード（確認）" %>
+    <%= f.password_field :password_confirmation, required: true %>
+  </div>
 
-<%= f.submit "登録する" %>
+  <%= f.submit "登録する" %>
 <% end %>
 
 <%= link_to "ログインはこちら", new_session_path %>
