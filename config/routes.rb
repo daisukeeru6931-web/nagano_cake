@@ -5,6 +5,7 @@ Rails.application.routes.draw do
     resource :session, only: [:new, :create, :destroy]
     resources :genres, only: [:index, :create, :edit, :update]
     resources :items, only: [:index, :new, :create, :show, :edit, :update]
+    resources :customers, only: [:index, :show, :edit, :update]
   end
 
   # 顧客用

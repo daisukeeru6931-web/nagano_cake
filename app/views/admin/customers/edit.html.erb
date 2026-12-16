@@ -1,0 +1,56 @@
+<h1><%= @customer.last_name %><%= @customer.first_name %>さんの会員情報編集</h1>
+
+<%= form_with model: [:admin, @customer] do |f| %>
+  <% if @customer.errors.any? %>
+    <div class="alert alert-danger">
+      <% @customer.errors.full_messages.each do |message| %>
+        <div><%= message %></div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <p>会員ID：<%= @customer.id %></p>
+
+  <div class="form-group">
+    <%= f.label :last_name, "姓" %>
+    <%= f.text_field :last_name, class: "form-control" %>
+  </div>
+  <div class="form-group">
+    <%= f.label :first_name, "名" %>
+    <%= f.text_field :first_name, class: "form-control" %>
+  </div>
+  <div class="form-group">
+    <%= f.label :last_name_kana, "姓（カナ）" %>
+    <%= f.text_field :last_name_kana, class: "form-control" %>
+  </div>
+  <div class="form-group">
+    <%= f.label :first_name_kana, "名（カナ）" %>
+    <%= f.text_field :first_name_kana, class: "form-control" %>
+  </div>
+  <div class="form-group">
+    <%= f.label :postal_code, "郵便番号" %>
+    <%= f.text_field :postal_code, class: "form-control" %>
+  </div>
+  <div class="form-group">
+    <%= f.label :address, "住所" %>
+    <%= f.text_field :address, class: "form-control" %>
+  </div>
+  <div class="form-group">
+    <%= f.label :telephone_number, "電話番号" %>
+    <%= f.text_field :telephone_number, class: "form-control" %>
+  </div>
+  <div class="form-group">
+    <%= f.label :email_address, "メールアドレス" %>
+    <%= f.email_field :email_address, class: "form-control" %>
+  </div>
+
+    <div class="form-group">
+    <span class="mr-3">会員ステータス</span>
+    <%= f.radio_button :is_active, true %>
+    <%= f.label :is_active_true, "有効", class: "mr-3" %>
+    <%= f.radio_button :is_active, false %>
+    <%= f.label :is_active_false, "退会" %>
+  </div>
+
+  <%= f.submit "変更を保存", class: "btn btn-success" %>
+<% end %>
