@@ -1,0 +1,49 @@
+<h1>注文情報入力</h1>
+
+<%= form_with model: @order, url: confirm_orders_path, method: :post, data: { turbo: false } do |f| %>
+  <h5 class="mt-4">支払方法</h5>
+  <div class="mb-3">
+    <%= f.radio_button :payment_method, Order.payment_methods.key(0), checked: true %>
+    <%= f.label :payment_method_credit_card, Order.payment_methods_i18n[:credit_card], class: "mr-3" %>
+    <%= f.radio_button :payment_method, Order.payment_methods.key(1) %>
+    <%= f.label :payment_method_transfer, Order.payment_methods_i18n[:transfer] %>
+  </div>
+
+  <h5 class="mt-4">お届け先</h5>
+
+  <div class="mb-3">
+    <%= radio_button_tag "order[select_address]", 0, true, id: "select_address_0" %>
+    <label for="select_address_0">ご自身の住所</label>
+    <div class="ml-4">〒<%= current_customer.postal_code %> <%= current_customer.address %><br>
+      <%= current_customer.last_name %> <%= current_customer.first_name %></div>
+  </div>
+
+  <div class="mb-3">
+    <%= radio_button_tag "order[select_address]", 1, false, id: "select_address_1" %>
+    <label for="select_address_1">登録済住所から選択</label>
+    <div class="ml-4">
+      <%= select_tag "order[address_id]", options_from_collection_for_select(@addresses, :id, :address_display), class: "form-control" %>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <%= radio_button_tag "order[select_address]", 2, false, id: "select_address_2" %>
+    <label for="select_address_2">新しいお届け先</label>
+    <div class="ml-4">
+      <div class="form-group">
+        <%= f.label :postal_code, "郵便番号（ハイフンなし）" %>
+        <%= f.text_field :postal_code, class: "form-control" %>
+      </div>
+      <div class="form-group">
+        <%= f.label :address, "住所" %>
+        <%= f.text_field :address, class: "form-control" %>
+      </div>
+      <div class="form-group">
+        <%= f.label :name, "宛名" %>
+        <%= f.text_field :name, class: "form-control" %>
+      </div>
+    </div>
+  </div>
+
+  <%= f.submit "確認画面へ進む", class: "btn btn-primary" %>
+<% end %>

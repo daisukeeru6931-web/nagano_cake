@@ -64,3 +64,5 @@ end
 gem "json", "< 3"
 
 gem "kaminari"
+
+gem "enum_help"

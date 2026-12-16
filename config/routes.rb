@@ -6,6 +6,8 @@ Rails.application.routes.draw do
     resources :genres, only: [:index, :create, :edit, :update]
     resources :items, only: [:index, :new, :create, :show, :edit, :update]
     resources :customers, only: [:index, :show, :edit, :update]
+    resources :orders, only: [:show, :update]
+    resources :order_details, only: [:update]
   end
 
   # 顧客用
@@ -31,6 +33,11 @@ Rails.application.routes.draw do
     # カート（destroy_all は resources より上に書く）
     delete 'cart_items/destroy_all', to: 'cart_items#destroy_all', as: :destroy_all_cart_items
     resources :cart_items, only: [:index, :create, :update, :destroy]
+
+    # 注文（confirm と thanks は resources より上に書く）
+    post 'orders/confirm', to: 'orders#confirm', as: :confirm_orders
+    get 'orders/thanks', to: 'orders#thanks', as: :thanks_orders
+    resources :orders, only: [:new, :create, :index, :show]
 
     # 配送先
     resources :addresses, only: [:index, :create, :edit, :update, :destroy]
