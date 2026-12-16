@@ -10,3 +10,6 @@
   <tr><th>メールアドレス</th><td><%= @customer.email_address %></td></tr>
 </table>
 <%= link_to "編集する", edit_customer_path, class: "btn btn-success" %>
+
+<h2 class="h4 mt-5">配送先</h2>
+<%= link_to "一覧を見る", addresses_path, class: "btn btn-primary" %>

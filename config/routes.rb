@@ -27,6 +27,9 @@ Rails.application.routes.draw do
 
     # 商品
     resources :items, only: [:index, :show]
+
+    # 配送先
+    resources :addresses, only: [:index, :create, :edit, :update, :destroy]
   end
 
   get "up" => "rails/health#show", as: :rails_health_check
