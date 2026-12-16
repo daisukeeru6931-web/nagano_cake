@@ -1,0 +1,18 @@
+<h1>管理者ログイン</h1>
+
+<%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
+
+<%= form_with url: admin_session_path do |f| %>
+
+<div>
+<%= f.label :email_address, "メールアドレス" %>
+<%= f.email_field :email_address, required: true, autofocus: true %>
+</div>
+
+<div>
+<%= f.label :password, "パスワード" %>
+<%= f.password_field :password, required: true %>
+</div>
+
+<%= f.submit "ログイン" %>
+<% end %>
