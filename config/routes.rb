@@ -28,6 +28,10 @@ Rails.application.routes.draw do
     # 商品
     resources :items, only: [:index, :show]
 
+    # カート（destroy_all は resources より上に書く）
+    delete 'cart_items/destroy_all', to: 'cart_items#destroy_all', as: :destroy_all_cart_items
+    resources :cart_items, only: [:index, :create, :update, :destroy]
+
     # 配送先
     resources :addresses, only: [:index, :create, :edit, :update, :destroy]
   end

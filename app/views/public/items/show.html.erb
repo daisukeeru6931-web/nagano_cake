@@ -18,5 +18,11 @@
     <h1 class="h3"><%= @item.name %></h1>
     <p><%= @item.introduction %></p>
     <p class="h5">¥<%= @item.with_tax_price.to_fs(:delimited) %>（税込）</p>
+
+    <%= form_with model: @cart_item, url: cart_items_path, class: "form-inline" do |f| %>
+      <%= f.hidden_field :item_id, value: @item.id %>
+      <%= f.select :amount, (1..10).to_a, { prompt: "個数選択" }, class: "form-control mr-2" %>
+      <%= f.submit "カートに入れる", class: "btn btn-success" %>
+    <% end %>
   </div>
 </div>
