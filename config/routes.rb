@@ -4,6 +4,7 @@ Rails.application.routes.draw do
     get '/' => 'homes#top', as: 'top'
     resource :session, only: [:new, :create, :destroy]
     resources :genres, only: [:index, :create, :edit, :update]
+    resources :items, only: [:index, :new, :create, :show, :edit, :update]
   end
 
   # 顧客用
@@ -22,6 +23,9 @@ Rails.application.routes.draw do
     patch 'customers', to: 'customers#update', as: :customer
     get 'customers/unsubscribe', to: 'customers#unsubscribe', as: :unsubscribe
     patch 'customers/withdraw', to: 'customers#withdraw', as: :withdraw
+
+    # 商品
+    resources :items, only: [:index, :show]
   end
 
   get "up" => "rails/health#show", as: :rails_health_check
